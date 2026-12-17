@@ -8,6 +8,7 @@ post -h
 
 Make sure you run `post` at the root of the collection directory (i.e. `/var/local/www/collections/stories_humanity`), not from any of its subfolders (i.e. `/var/local/www/collections/stories_humanity/source/tei`), otherwise it will not be able to locate the proper files.
 
+
 ### Basic Example
 
 Generally, the script is expecting a collection (the directory name) to be passed in, with options following if desired:
@@ -21,6 +22,12 @@ The above does the following:
 - transforms the source files for Elasticsearch
 - posts resulting transformations to Elasticsearch
 - assumes an environment of "development" since no environment specified
+
+It may be necessary to add `bundle exec` if you get an error like "can't find gem datura (>= 0.a) with executable post". See "troubleshooting" below.
+
+```bash
+bundle exec post [options]
+```
 
 ### Options
 
