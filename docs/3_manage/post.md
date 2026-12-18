@@ -8,6 +8,7 @@ post -h
 
 Make sure you run `post` at the root of the collection directory (i.e. `/var/local/www/collections/stories_humanity`), not from any of its subfolders (i.e. `/var/local/www/collections/stories_humanity/source/tei`), otherwise it will not be able to locate the proper files.
 
+
 ### Basic Example
 
 Generally, the script is expecting a collection (the directory name) to be passed in, with options following if desired:
@@ -21,6 +22,12 @@ The above does the following:
 - transforms the source files for Elasticsearch
 - posts resulting transformations to Elasticsearch
 - assumes an environment of "development" since no environment specified
+
+It may be necessary to add `bundle exec` if you get an error like "can't find gem datura (>= 0.a) with executable post". See [Troubleshooting](#troubleshooting) below.
+
+```bash
+bundle exec post [options]
+```
 
 ### Options
 
@@ -172,7 +179,10 @@ Note that when updating local files with the `-t -o` options or the `-x html` op
 ### Troubleshooting
 
 If `post` does not work, try running `bundle install` and if you get `can't find gem datura (>= 0.a) with executable post` try prefixing the command with `bundle exec`, i.e. `bundle exec post`.
-If you get an error when you run `bundle install`, try running the suggested commands, or contact a server adminsitration, especially for permission errors. (For server admins: Common reasons are permission problems with the gemset, or users not being in the proper. See documentation on server permissions).
+If you get an error when you run `bundle install`, try running the suggested commands, or contact a server adminstrator, especially for permission errors.
+
+For server admins: Common reasons are permission problems with the gemset (such as files not having the `rvm` group set or group write on), or users not being in the `rvm` group. See documentation on server permissions.
+
 
 ### Posting to Omeka
 
